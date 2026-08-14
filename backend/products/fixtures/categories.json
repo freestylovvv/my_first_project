@@ -1,0 +1,62 @@
+[
+  {
+    "model": "products.category",
+    "pk": 1,
+    "fields": {
+      "name": "Уход за лицом",
+      "slug": "face-care",
+      "description": "Кремы, сыворотки, маски и тонизирующие средства для ухода за кожей лица",
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 2,
+    "fields": {
+      "name": "Уход за телом",
+      "slug": "body-care",
+      "description": "Лосьоны, скрабы, масла и гели для ухода за кожей тела",
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 3,
+    "fields": {
+      "name": "Макияж",
+      "slug": "makeup",
+      "description": "Тональные основы, тушь, помады, румяна и другие средства для макияжа",
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 4,
+    "fields": {
+      "name": "Уход за волосами",
+      "slug": "hair-care",
+      "description": "Шампуни, кондиционеры, маски и стайлинговые средства",
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 5,
+    "fields": {
+      "name": "Парфюмерия",
+      "slug": "perfumery",
+      "description": "Парфюмерные воды и туалетные воды для женщин и мужчин",
+      "is_active": true
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 6,
+    "fields": {
+      "name": "Наборы и подарки",
+      "slug": "gifts",
+      "description": "Подарочные наборы и боксы для особенных моментов",
+      "is_active": true
+    }
+  }
+]

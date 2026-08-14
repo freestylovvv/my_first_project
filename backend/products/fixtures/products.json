@@ -1,0 +1,242 @@
+[
+  {
+    "model": "products.product",
+    "pk": 1,
+    "fields": {
+      "name": "Увлажняющий крем Hydra Boost",
+      "slug": "hydrating-cream-hydra-boost",
+      "description": "Лёгкий увлажняющий крем с гиалуроновой кислотой и экстрактом алоэ вера. Подходит для всех типов кожи. Обеспечивает глубокое увлажнение на 24 часа.",
+      "category_id": 1,
+      "price": "1890.00",
+      "old_price": "2490.00",
+      "stock": 50,
+      "is_active": true,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 2,
+    "fields": {
+      "name": "Сыворотка Vitamin C Glow",
+      "slug": "vitamin-c-serum-glow",
+      "description": "Концентрированная сыворотка с витамином C 15% для сияния и ровного тона кожи.对抗 темных пятен и признаков старения.",
+      "category_id": 1,
+      "price": "2390.00",
+      "old_price": null,
+      "stock": 30,
+      "is_active": true,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 3,
+    "fields": {
+      "name": "Мицеллярная вода Pure Clean",
+      "slug": "micellar-water-pure-clean",
+      "description": "Нежная мицеллярная вода для удаления макияжа и очищения кожи. Без спирта и парабенов. Подходит для чувствительной кожи.",
+      "category_id": 1,
+      "price": "690.00",
+      "old_price": "890.00",
+      "stock": 100,
+      "is_active": true,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 4,
+    "fields": {
+      "name": "Ночная маска Retinol Repair",
+      "slug": "retinol-night-mask",
+      "description": "Восстанавливающая ночная маска с ретинолом и пептидами. Разглаживает морщины и улучшает текстуру кожи overnight.",
+      "category_id": 1,
+      "price": "1590.00",
+      "old_price": null,
+      "stock": 40,
+      "is_active": true,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 5,
+    "fields": {
+      "name": "Масло для тела Rose Gold",
+      "slug": "body-oil-rose-gold",
+      "description": "Питательное масло для тела с маслом розы и золота. Мгновенно впитывается, leaving кожу бархатистой и увлажнённой.",
+      "category_id": 2,
+      "price": "1290.00",
+      "old_price": "1690.00",
+      "stock": 60,
+      "is_active": true,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 6,
+    "fields": {
+      "name": "Скраб для тела Coffee Sugar",
+      "slug": "body-scrub-coffee-sugar",
+      "description": "Кофейный скраб с коричневым сахаром и маслом кокоса. Отшелушивает, подтягивает и увлажняет кожу.",
+      "category_id": 2,
+      "price": "890.00",
+      "old_price": null,
+      "stock": 75,
+      "is_active": true,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 7,
+    "fields": {
+      "name": "Гель для душа Silk Touch",
+      "slug": "shower-gel-silk-touch",
+      "description": "Нежный гель для душа с шелковыми протеинами и экстрактом жасмина. Пенится мягко, не сушит кожу.",
+      "category_id": 2,
+      "price": "590.00",
+      "old_price": "790.00",
+      "stock": 120,
+      "is_active": true,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 8,
+    "fields": {
+      "name": "Тональный крем Silk Foundation",
+      "slug": "foundation-silk",
+      "description": "Стойкий тональный крем с SPF 25 и матовым финишем. Естественное покрытие, не забивает поры.",
+      "category_id": 3,
+      "price": "1490.00",
+      "old_price": null,
+      "stock": 45,
+      "is_active": true,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 9,
+    "fields": {
+      "name": "Тушь Volume Extreme",
+      "slug": "mascara-volume-extreme",
+      "description": "Тушь для объёма и удлинения ресниц. Водостойкая формула, не осыпается весь день. Щёточка с эффектом 3D.",
+      "category_id": 3,
+      "price": "790.00",
+      "old_price": "990.00",
+      "stock": 80,
+      "is_active": true,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 10,
+    "fields": {
+      "name": "Помада Velvet Matte",
+      "slug": "lipstick-velvet-matte",
+      "description": "Матовая помада с бархатистым финишем. Питает губы витамином E. Стойкость до 12 часов.",
+      "category_id": 3,
+      "price": "990.00",
+      "old_price": null,
+      "stock": 65,
+      "is_active": true,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 11,
+    "fields": {
+      "name": "Румяна Peach Blush",
+      "slug": "blush-peach",
+      "description": "Кремовые румяна с персиковым оттенком. Естественное сияние, легко растушёвываются.",
+      "category_id": 3,
+      "price": "690.00",
+      "old_price": null,
+      "stock": 55,
+      "is_active": true,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 12,
+    "fields": {
+      "name": "Шампунь Keratin Restore",
+      "slug": "shampoo-keratin-restore",
+      "description": "Восстанавливающий шампунь с кератином и протеинами шёлка. Для повреждённых и тонких волос.",
+      "category_id": 4,
+      "price": "890.00",
+      "old_price": "1190.00",
+      "stock": 90,
+      "is_active": true,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 13,
+    "fields": {
+      "name": "Маска для волос Argan Gold",
+      "slug": "hair-mask-argan-gold",
+      "description": "Глубоко восстанавливающая маска с маслом арганы и золотыми частицами. Мгновенный эффект гладкости.",
+      "category_id": 4,
+      "price": "1290.00",
+      "old_price": null,
+      "stock": 35,
+      "is_active": true,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 14,
+    "fields": {
+      "name": "Парфюм Rose Elegance EDP",
+      "slug": "perfume-rose-elegance",
+      "description": "Цветочно-фруктовый парфюм с нотами розы, пиона и белых цветов. Шлейф из сандала и мускуса.",
+      "category_id": 5,
+      "price": "3990.00",
+      "old_price": "4990.00",
+      "stock": 20,
+      "is_active": true,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 15,
+    "fields": {
+      "name": "Парфюм Ocean Breeze EDT",
+      "slug": "perfume-ocean-breeze",
+      "description": "Свежий акватический парфюм с нотами морского бриза, бергамота и белого кедра.",
+      "category_id": 5,
+      "price": "3490.00",
+      "old_price": null,
+      "stock": 25,
+      "is_active": true,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 16,
+    "fields": {
+      "name": "Подарочный набор Glow Ritual",
+      "slug": "gift-set-glow-ritual",
+      "description": "Подарочный набор: сыворотка Vitamin C, увлажняющий крем, ночная маска. Красивая подарочная упаковка.",
+      "category_id": 6,
+      "price": "4990.00",
+      "old_price": "5870.00",
+      "stock": 15,
+      "is_active": true,
+      "is_featured": true
+    }
+  }
+]
