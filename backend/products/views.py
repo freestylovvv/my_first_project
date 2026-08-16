@@ -151,11 +151,163 @@ def remove_from_cart(request, item_id):
     return Response(serializer.data)
 
 
+# ==================== CART (CBV) ====================
+
+class CartView(generics.GenericAPIView):
+    def get(self, request, *args, **kwargs):
+        session_key = request.session.session_key
+        if not session_key:
+            request.session.create()
+            session_key = request.session.session_key
+
+        cart, _ = Cart.objects.get_or_create(session_key=session_key)
+        serializer = CartSerializer(cart)
+        return Response(serializer.data)
+
+
+class CartAddView(generics.GenericAPIView):
+    parser_classes = [JSONParser]
+
+    def post(self, request, *args, **kwargs):
+        product_id = request.data.get('product_id')
+        quantity = int(request.data.get('quantity', 1))
+
+        if not product_id:
+            return Response(
+                {'error': 'product_id required'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            product = Product.objects.get(id=product_id, is_active=True)
+        except Product.DoesNotExist:
+            return Response(
+                {'error': 'Product not found'},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        session_key = request.session.session_key
+        if not session_key:
+            request.session.create()
+            session_key = request.session.session_key
+
+        cart, _ = Cart.objects.get_or_create(session_key=session_key)
+
+        cart_item, created = CartItem.objects.get_or_create(
+            cart=cart,
+            product=product,
+        )
+
+        if not created:
+            cart_item.quantity += quantity
+        else:
+            cart_item.quantity = quantity
+
+        cart_item.save()
+        serializer = CartSerializer(cart)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+class CartItemUpdateView(generics.GenericAPIView):
+    parser_classes = [JSONParser]
+
+    def put(self, request, item_id, *args, **kwargs):
+        try:
+            cart_item = CartItem.objects.get(id=item_id)
+        except CartItem.DoesNotExist:
+            return Response(
+                {'error': 'Item not found'},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        quantity = request.data.get('quantity')
+        if quantity:
+            cart_item.quantity = int(quantity)
+            cart_item.save()
+
+        session_key = request.session.session_key
+        cart = Cart.objects.get(session_key=session_key)
+        serializer = CartSerializer(cart)
+        return Response(serializer.data)
+
+
+class CartItemRemoveView(generics.GenericAPIView):
+    def delete(self, request, item_id, *args, **kwargs):
+        try:
+            CartItem.objects.get(id=item_id).delete()
+        except CartItem.DoesNotExist:
+            pass
+
+        session_key = request.session.session_key
+        cart = Cart.objects.get(session_key=session_key)
+        serializer = CartSerializer(cart)
+        return Response(serializer.data)
+
+
 # ==================== ORDERS ====================
 
-class OrderListView(generics.ListAPIView):
+class OrderListView(generics.GenericAPIView):
     serializer_class = OrderSerializer
     queryset = Order.objects.all()
+
+    def get(self, request, *args, **kwargs):
+        # Admin: list all orders
+        orders = self.get_queryset()
+        serializer = self.get_serializer(orders, many=True)
+        return Response(serializer.data)
+
+    def post(self, request, *args, **kwargs):
+        data = request.data
+
+        # Get cart
+        session_key = request.session.session_key
+        if not session_key:
+            return Response(
+                {'error': 'Session not found'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            cart = Cart.objects.get(session_key=session_key)
+        except Cart.DoesNotExist:
+            return Response(
+                {'error': 'Cart not found'},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        if not cart.items.exists():
+            return Response(
+                {'error': 'Cart is empty'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        # Calculate total
+        total_price = sum(item.total_price for item in cart.items.all())
+
+        # Create order
+        order = Order.objects.create(
+            first_name=data.get('firstName', ''),
+            last_name=data.get('lastName', ''),
+            email=data.get('email', ''),
+            phone=data.get('phone', ''),
+            address=data.get('address', ''),
+            total_price=total_price,
+        )
+
+        # Create order items
+        for cart_item in cart.items.all():
+            OrderItem.objects.create(
+                order=order,
+                product=cart_item.product,
+                quantity=cart_item.quantity,
+                price=cart_item.product.price,
+            )
+
+        # Clear cart
+        cart.items.all().delete()
+
+        serializer = OrderSerializer(order)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
 class OrderDetailView(generics.RetrieveAPIView):
